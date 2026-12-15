@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>マイページ | 九州中央リハビリテーション学院</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- PC用サイドバー -->
+        <aside class="desktop-sidebar">
+            <div class="kcr-brand-logo">
+                <div class="logo-mark"><i class="fa-solid fa-heart-pulse"></i></div>
+                <div class="logo-text">
+                    <span class="sub">学校法人 総合医療学園</span>
+                    <h2>九州中央リハビリテーション学院</h2>
+                </div>
+            </div>
+
+            <nav class="desktop-nav">
+                <a href="index.html" class="desktop-nav-link active"><i class="fa-solid fa-house"></i> ホーム</a>
+                <a href="dept-info.html" onclick="alert('学科説明ページは準備中です'); return false;" class="desktop-nav-link"><i class="fa-solid fa-graduation-cap"></i> 学科説明</a>
+                <a href="quiz.html" class="desktop-nav-link"><i class="fa-solid fa-circle-question"></i> 学科クイズ</a>
+                <a href="game.html" onclick="alert('ミニゲームページは準備中です'); return false;" class="desktop-nav-link"><i class="fa-solid fa-gamepad"></i> ミニゲーム</a>
+                <a href="shop.html" class="desktop-nav-link"><i class="fa-solid fa-gift"></i> ポイント交換</a>
+                <a href="https://www.kcr.ac.jp/contact/" target="_blank" rel="noopener noreferrer" class="desktop-nav-link external-link"><i class="fa-solid fa-headset"></i> お問い合わせ <i class="fa-solid fa-arrow-up-right-from-square small-icon"></i></a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout-sidebar" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket"></i> ログアウト</button>
+            </div>
+        </aside>
+
+        <!-- メイン画面領域 -->
+        <div class="main-wrapper">
+
+            <header class="app-header">
+                <div class="header-left">
+                    <div class="mobile-logo-mark"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <div>
+                        <span class="header-badge"><i class="fa-solid fa-circle"></i> 来校受付中</span>
+                        <h1 class="header-title">KCR オープンキャンパス 2026</h1>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <a href="https://www.kcr.ac.jp/contact/" target="_blank" rel="noopener noreferrer" class="header-btn icon-only" title="学院へのお問い合わせ">
+                        <i class="fa-solid fa-headset"></i>
+                    </a>
+                    <button class="header-btn icon-only" onclick="handleLogout()" title="ログアウト">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </header>
+
+            <main class="content-container">
+
+                <!-- プロフィールカード -->
+                <section class="user-profile-card">
+                    <div class="profile-main">
+                        <div class="avatar-box">
+                            <img src="https://api.dicebear.com/7.x/bottts/svg?seed=KCRStudent" alt="アバター">
+                            <span class="badge-check"><i class="fa-solid fa-check"></i></span>
+                        </div>
+                        <div class="profile-info">
+                            <span class="school-label"><span id="userSchool">----</span> <span id="userGrade">--</span></span>
+                            <h2 class="user-name"><span id="userName">----</span> <small>様</small></h2>
+                            <div class="dept-chip">
+                                <i class="fa-solid fa-stethoscope"></i>
+                                <span id="userDept">----</span>
+                            </div>
+                        </div>
+                        <div class="profile-side">
+                            <button type="button" class="profile-qr-btn" onclick="openScanner()" title="QRコードを読み取る">
+                                <span class="profile-qr-icon"><i class="fa-solid fa-camera"></i></span>
+                                <strong>QRコード読み取り</strong>
+                                <small>来校受付</small>
+                            </button>
+                            <div class="profile-points point-clickable-area" onclick="openHistoryModal()" title="タップしてポイント履歴を表示">
+                                <span class="card-subtitle">獲得ポイント</span>
+                                <div class="point-display"><span id="currentPoints">0</span> <small>pt</small></div>
+                                <span class="history-link-badge"><i class="fa-solid fa-clock-rotate-left"></i> 履歴を見る</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4つの機能子ページリンク -->
+                <section class="section-block">
+                    <h3 class="block-title">メインメニュー</h3>
+                    <div class="menu-4grid">
+
+                        <a href="dept-info.html" onclick="alert('「学科説明」ページは現在準備中です。'); return false;" class="menu-card color-blue">
+                            <div class="menu-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div class="menu-info">
+                                <strong>学科説明</strong>
+                                <small>5つの学科の魅力を紹介</small>
+                            </div>
+                        </a>
+
+                        <a href="quiz.html" class="menu-card color-amber">
+                            <div class="menu-icon"><i class="fa-solid fa-circle-question"></i></div>
+                            <div class="menu-info">
+                                <strong>学科クイズ</strong>
+                                <small>4択クイズでポイントGET</small>
+                            </div>
+                        </a>
+
+                        <a href="game.html" onclick="alert('「ミニゲーム」ページは現在準備中です。'); return false;" class="menu-card color-purple">
+                            <div class="menu-icon"><i class="fa-solid fa-gamepad"></i></div>
+                            <div class="menu-info">
+                                <strong>ミニゲーム</strong>
+                                <small>楽しく遊んでpt獲得</small>
+                            </div>
+                        </a>
+
+                        <a href="shop.html" class="menu-card color-rose">
+                            <div class="menu-icon"><i class="fa-solid fa-gift"></i></div>
+                            <div class="menu-info">
+                                <strong>ポイント交換</strong>
+                                <small>限定景品と引き換え</small>
+                            </div>
+                        </a>
+
+                    </div>
+                </section>
+
+                <!-- 学校行事 イベント一覧 -->
+                <section class="section-block events-panel">
+                    <div class="event-section-header">
+                        <div>
+                            <h3 class="block-title"><i class="fa-solid fa-calendar-days" style="color:var(--kcr-teal-dark);"></i> 学校行事・イベント一覧</h3>
+                            <p class="section-desc">九州中央リハビリテーション学院の年間行事・イベント予定です。</p>
+                        </div>
+                        <div class="last-updated-pill" id="schoolEventsLastUpdated">最終更新日時：----/--/-- --:--</div>
+                    </div>
+
+                    <div class="school-events-list" id="schoolEventsList"></div>
+                </section>
+
+                <!-- 公式Webサイト・お問い合わせバナー -->
+                <section class="section-block">
+                    <a href="https://www.kcr.ac.jp/contact/" target="_blank" rel="noopener noreferrer" class="contact-banner-card">
+                        <div class="contact-banner-icon"><i class="fa-solid fa-headset"></i></div>
+                        <div class="contact-banner-text">
+                            <strong>学院へのお問い合わせ・ご相談</strong>
+                            <small>九州中央リハビリテーション学院 公式サイトへ遷移します</small>
+                        </div>
+                        <i class="fa-solid fa-chevron-right contact-arrow"></i>
+                    </a>
+                </section>
+
+            </main>
+
+            <!-- スマホ用ボトムナビ -->
+            <nav class="mobile-bottom-nav">
+                <a href="index.html" class="nav-item active"><i class="fa-solid fa-house"></i><span>ホーム</span></a>
+                <a href="quiz.html" class="nav-item"><i class="fa-solid fa-circle-question"></i><span>クイズ</span></a>
+                <button class="nav-item scan-center-btn" onclick="openScanner()"><div class="scan-circle"><i class="fa-solid fa-qrcode"></i></div><span>スキャン</span></button>
+                <a href="shop.html" class="nav-item"><i class="fa-solid fa-gift"></i><span>景品交換</span></a>
+                <a href="https://www.kcr.ac.jp/contact/" target="_blank" rel="noopener noreferrer" class="nav-item"><i class="fa-solid fa-headset"></i><span>問合せ</span></a>
+            </nav>
+
+        </div>
+    </div>
+
+    <!-- ポイント履歴 モーダル -->
+    <div class="modal-backdrop" id="historyModal">
+        <div class="modal-card history-modal-card">
+            <button class="modal-close-btn" onclick="closeHistoryModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header-text">
+                <h3><i class="fa-solid fa-clock-rotate-left" style="color:var(--kcr-teal-dark);"></i> ポイント獲得・利用履歴</h3>
+                <p>これまでのポイントの増減履歴です</p>
+            </div>
+            <div class="history-list-container" id="historyListContainer"></div>
+        </div>
+    </div>
+
+    <!-- カメラQRコードスキャナー モーダル -->
+    <div class="modal-backdrop" id="scannerModal">
+        <div class="modal-card scan-modal-card">
+            <button class="modal-close-btn" onclick="closeScannerModal()"><i class="fa-solid fa-xmark"></i></button>
+            <h3>QRコード読み取り</h3>
+            <p>学院内に設置されているQRコードをスキャンしてください</p>
+
+            <div class="camera-simulator">
+                <div class="scan-target-frame"><div class="scan-line"></div></div>
+                <p class="cam-hint"><i class="fa-solid fa-video"></i> カメラ起動中（自動読み取り）</p>
+            </div>
+
+            <div class="demo-scan-triggers">
+                <p class="demo-label">【ワンタップテスト読み取り】</p>
+                <div class="demo-btn-group">
+                    <button class="btn-demo-touch highlight-demo" onclick="processScannedResult('来校受付（学院QRコード）', 50, 0)">
+                        <i class="fa-solid fa-building-flag"></i> 【来校受付】学院QRコード (+50pt)
+                    </button>
+                    <button class="btn-demo-touch" onclick="processScannedResult('作業療法学科 体験ブース', 100, 1)">
+                        <i class="fa-solid fa-hand-holding-medical"></i> 作業療法ブース (+100pt)
+                    </button>
+                    <button class="btn-demo-touch" onclick="processScannedResult('理学療法学科 体験ブース', 100, 2)">
+                        <i class="fa-solid fa-user-doctor"></i> 理学療法ブース (+100pt)
+                    </button>
+                    <button class="btn-demo-touch" onclick="processScannedResult('個別相談ブース', 50, 3)">
+                        <i class="fa-solid fa-comments"></i> 相談ブース (+50pt)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase・モジュール対応 JavaScript -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>

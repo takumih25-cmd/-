@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>学科クイズ | 九州中央リハビリテーション学院</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container quiz-container">
+        <!-- ヘッダーエリア -->
+        <div class="quiz-header-card">
+            <a href="index.html" class="btn-secondary" style="text-decoration: none;">
+                <i class="fa-solid fa-arrow-left"></i> ホームへ
+            </a>
+            <select id="quizDeptSelect" class="quiz-dept-select" aria-label="学科を選ぶ"></select>
+            <span class="quiz-badge"><i class="fa-solid fa-circle-question"></i> 学科クイズ</span>
+        </div>
+
+        <!-- クイズ進行状況プログレスバー -->
+        <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quizProgressFill"></div>
+        </div>
+
+        <!-- クイズ本体表示カード -->
+        <div id="quizMainArea">
+            <div class="quiz-card">
+                <span class="quiz-question-number" id="quizNumLabel">第 1 問 / 全 10 問</span>
+                <h2 class="quiz-question-text" id="quizQuestionText">読み込み中...</h2>
+
+                <div class="quiz-options-list" id="quizOptionsList">
+                    <!-- 選択肢がここにJavaScriptで生成されます -->
+                </div>
+
+                <!-- 解説エリア -->
+                <div class="quiz-explanation-box" id="quizExplanationBox">
+                    <div class="quiz-explanation-title">
+                        <i class="fa-solid fa-lightbulb" style="color:var(--kcr-amber);"></i> 解説
+                    </div>
+                    <p class="quiz-explanation-text" id="quizExplanationText"></p>
+                </div>
+            </div>
+
+            <button class="btn-primary" id="btnNextQuiz" style="display: none; margin-top: 16px;" onclick="nextQuestion()">
+                次の問題へ <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- クイズ完了・結果カード -->
+        <div class="quiz-result-card" id="quizResultArea" style="display: none;">
+            <div class="quiz-score-circle">
+                <span class="quiz-score-num" id="resultScore">0</span>
+                <span class="quiz-score-total">/ <span id="resultTotal">0</span> 問正解</span>
+            </div>
+            <h3 class="quiz-result-title">クイズ挑戦完了！</h3>
+            <p class="quiz-result-pts" id="resultPtsText">+0 pt 獲得！</p>
+            
+            <a href="index.html" class="btn-primary" style="text-decoration: none;">
+                <i class="fa-solid fa-house"></i> マイページへ戻る
+            </a>
+        </div>
+    </div>
+
+    <script type="module" src="quiz.js"></script>
+</body>
+</html>

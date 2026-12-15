@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>QRコード読み取り | 九州中央リハビリテーション学院</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container qr-container">
+
+        <!-- ヘッダー -->
+        <div class="quiz-header-card">
+            <a href="index.html" class="btn-secondary" style="text-decoration: none;">
+                <i class="fa-solid fa-arrow-left"></i> ホームへ
+            </a>
+            <span class="quiz-badge qr-title-badge"><i class="fa-solid fa-qrcode"></i> QRコード読み取り</span>
+        </div>
+
+        <!-- カメラ -->
+        <div class="qr-camera-card" id="qrCameraCard">
+            <div class="qr-camera-view">
+                <video id="qrVideo" playsinline muted></video>
+                <div class="qr-camera-guide"><div class="scan-line"></div></div>
+                <div class="qr-camera-off" id="qrCameraOff"><i class="fa-solid fa-video-slash"></i><span>カメラを起動しています…</span></div>
+            </div>
+            <p class="qr-status" id="qrStatus">学院内に設置されているQRコードを枠に入れてください</p>
+
+            <label class="qr-file-label">
+                <i class="fa-solid fa-image"></i> 写真からQRコードを読み取る
+                <input type="file" id="qrFileInput" accept="image/*" hidden>
+            </label>
+        </div>
+
+        <!-- 読み取り結果 -->
+        <div class="qr-result-card" id="qrResultCard" style="display:none;">
+            <div class="qr-result-icon" id="qrResultIcon"><i class="fa-solid fa-circle-check"></i></div>
+            <h3 id="qrResultTitle"></h3>
+            <p id="qrResultText"></p>
+            <div class="qr-result-actions">
+                <button type="button" class="btn-primary" id="qrAgainBtn"><i class="fa-solid fa-camera"></i> もう一度読み取る</button>
+                <a href="index.html" class="btn-secondary" style="text-decoration:none; text-align:center;">HOMEに戻る</a>
+            </div>
+        </div>
+
+        <a href="index.html" class="btn-primary qr-home-btn" style="text-decoration:none; text-align:center;">HOMEに戻る</a>
+    </div>
+
+    <!-- QRコード読み取りライブラリ（jsQR） -->
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <script type="module" src="qr.js"></script>
+</body>
+</html>

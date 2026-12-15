@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>ログイン | 九州中央リハビリテーション学院</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-body">
+
+    <div class="auth-shell">
+
+        <!-- ロゴ・タイトル -->
+        <header class="auth-hero">
+            <div class="auth-logo"><i class="fa-solid fa-heart-pulse"></i></div>
+            <span class="auth-badge"><i class="fa-solid fa-circle"></i> オープンキャンパス 2026</span>
+            <h1 class="auth-school">九州中央リハビリテーション学院</h1>
+            <p class="auth-lead">参加者ページへようこそ。<br>ログインして、ポイントを貯めましょう！</p>
+        </header>
+
+        <!-- ログイン / 新規登録 のカード -->
+        <main class="auth-card">
+
+            <!-- 切り替えタブ -->
+            <div class="auth-tabs" role="tablist">
+                <button type="button" id="tabLogin" class="auth-tab active" role="tab" aria-selected="true" onclick="showAuthTab('login')">
+                    <i class="fa-solid fa-right-to-bracket"></i> ログイン
+                </button>
+                <button type="button" id="tabRegister" class="auth-tab" role="tab" aria-selected="false" onclick="showAuthTab('register')">
+                    <i class="fa-solid fa-user-plus"></i> 新規登録
+                </button>
+            </div>
+
+            <!-- ログインフォーム -->
+            <section id="loginCard">
+                <h2 class="auth-title">おかえりなさい</h2>
+                <p class="auth-sub">登録したメールアドレスとパスワードでログインします。</p>
+
+                <form id="loginForm">
+                    <div class="auth-group">
+                        <label for="loginEmail">メールアドレス</label>
+                        <div class="auth-field">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" id="loginEmail" placeholder="example@mail.com" autocomplete="email" required>
+                        </div>
+                    </div>
+                    <div class="auth-group">
+                        <label for="loginPassword">パスワード</label>
+                        <div class="auth-field">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="loginPassword" placeholder="パスワードを入力" autocomplete="current-password" required>
+                            <button type="button" class="auth-eye" data-target="loginPassword" aria-label="パスワードを表示"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <button type="submit" class="auth-submit">
+                        ログインする <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <p class="auth-switch">はじめての方は <button type="button" onclick="showAuthTab('register')">新規登録</button></p>
+            </section>
+
+            <!-- 新規登録フォーム -->
+            <section id="registerCard" style="display: none;">
+                <h2 class="auth-title">はじめまして！</h2>
+                <p class="auth-sub">参加者情報を登録します（1分ほどで終わります）。</p>
+
+                <form id="registerForm">
+                    <div class="auth-group">
+                        <label for="regName">お名前</label>
+                        <div class="auth-field">
+                            <i class="fa-regular fa-user"></i>
+                            <input type="text" id="regName" placeholder="例: 九州 太郎" autocomplete="name" required>
+                        </div>
+                    </div>
+                    <div class="auth-group">
+                        <label for="regSchool">高校名</label>
+                        <div class="auth-field">
+                            <i class="fa-solid fa-school"></i>
+                            <input type="text" id="regSchool" placeholder="例: 熊本県立〇〇高等学校" required>
+                        </div>
+                    </div>
+
+                    <div class="auth-row">
+                        <div class="auth-group">
+                            <label for="regGrade">学年</label>
+                            <div class="auth-field">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                                <select id="regGrade" required>
+                                    <option value="">選択してください</option>
+                                    <option value="高校1年生">高校1年生</option>
+                                    <option value="高校2年生">高校2年生</option>
+                                    <option value="高校3年生">高校3年生</option>
+                                    <option value="既卒生">既卒生</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="auth-group">
+                            <label for="regDepartment">志望学科</label>
+                            <div class="auth-field">
+                                <i class="fa-solid fa-stethoscope"></i>
+                                <select id="regDepartment" required>
+                                    <option value="">選択してください</option>
+                                    <option value="作業療法学科">作業療法学科</option>
+                                    <option value="理学療法学科">理学療法学科</option>
+                                    <option value="看護学科">看護学科</option>
+                                    <option value="介護福祉学科">介護福祉学科</option>
+                                    <option value="情報システム学科">情報システム学科</option>
+                                    <option value="未定">まだ決まっていない</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="auth-group">
+                        <label for="regEmail">メールアドレス</label>
+                        <div class="auth-field">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" id="regEmail" placeholder="example@mail.com" autocomplete="email" required>
+                        </div>
+                    </div>
+                    <div class="auth-group">
+                        <label for="regPassword">パスワード <small>（6文字以上）</small></label>
+                        <div class="auth-field">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="regPassword" placeholder="6文字以上で設定" autocomplete="new-password" minlength="6" required>
+                            <button type="button" class="auth-eye" data-target="regPassword" aria-label="パスワードを表示"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <button type="submit" class="auth-submit">
+                        登録してはじめる <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <p class="auth-switch">登録済みの方は <button type="button" onclick="showAuthTab('login')">ログイン</button></p>
+            </section>
+        </main>
+
+        <!-- ポイントの貯め方 -->
+        <section class="auth-points">
+            <h3>ポイントを貯めて、オリジナルグッズと交換！</h3>
+            <ul>
+                <li><span class="auth-points-icon"><i class="fa-solid fa-qrcode"></i></span><strong>来校受付</strong><small>QRを読んで +50pt</small></li>
+                <li><span class="auth-points-icon"><i class="fa-solid fa-circle-question"></i></span><strong>学科クイズ</strong><small>1問正解で +10pt</small></li>
+                <li><span class="auth-points-icon"><i class="fa-solid fa-gift"></i></span><strong>景品と交換</strong><small>ポイントでグッズを</small></li>
+            </ul>
+        </section>
+
+        <p class="auth-foot">© 九州中央リハビリテーション学院</p>
+    </div>
+
+    <!-- ログイン / 新規登録のタブ切り替え・パスワード表示 -->
+    <script>
+        function showAuthTab(tab) {
+            var isLogin = (tab === 'login');
+            document.getElementById('loginCard').style.display = isLogin ? 'block' : 'none';
+            document.getElementById('registerCard').style.display = isLogin ? 'none' : 'block';
+
+            var tabLogin = document.getElementById('tabLogin');
+            var tabRegister = document.getElementById('tabRegister');
+            tabLogin.classList.toggle('active', isLogin);
+            tabRegister.classList.toggle('active', !isLogin);
+            tabLogin.setAttribute('aria-selected', isLogin ? 'true' : 'false');
+            tabRegister.setAttribute('aria-selected', isLogin ? 'false' : 'true');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // パスワードの表示 / 非表示
+        document.querySelectorAll('.auth-eye').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var input = document.getElementById(btn.getAttribute('data-target'));
+                var show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                btn.innerHTML = show ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
+                btn.setAttribute('aria-label', show ? 'パスワードを隠す' : 'パスワードを表示');
+            });
+        });
+    </script>
+
+    <!-- Firebase・モジュール対応 JavaScript -->
+    <script type="module" src="login.js"></script>
+</body>
+</html>

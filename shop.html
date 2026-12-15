@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>ポイント交換 | 九州中央リハビリテーション学院</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container" style="max-width: 720px;">
+        <!-- ヘッダーエリア -->
+        <div class="quiz-header-card">
+            <a href="index.html" class="btn-secondary" style="text-decoration: none;">
+                <i class="fa-solid fa-arrow-left"></i> ホームへ
+            </a>
+            <span class="quiz-badge" style="background:var(--kcr-amber); color:#ffffff;">
+                <i class="fa-solid fa-gift"></i> ポイント交換
+            </span>
+        </div>
+
+        <!-- 所持ポイントバナー -->
+        <div class="shop-banner">
+            <div class="shop-banner-info">
+                <h2>KCRオリジナル景品交換</h2>
+                <p>オープンキャンパスで貯めたポイントと交換できます！</p>
+            </div>
+            <div style="text-align: right;">
+                <span style="font-size: 0.75rem; opacity: 0.9; display: block;">現在の所持ポイント</span>
+                <strong style="font-size: 1.6rem; font-weight: 800;" id="userCurrentPoints">0</strong> <small>pt</small>
+            </div>
+        </div>
+
+        <!-- 景品カードグリッド -->
+        <div class="shop-grid" id="shopItemsGrid">
+            <!-- JavaScriptでここに景品が生成されます -->
+        </div>
+    </div>
+
+    <!-- 景品交換：交換用QRコードを読み取るカメラ -->
+    <div class="modal-backdrop" id="exchangeModal">
+        <div class="modal-card scan-modal-card">
+            <button class="modal-close-btn" id="exchangeCloseBtn" aria-label="閉じる"><i class="fa-solid fa-xmark"></i></button>
+            <h3>景品と交換</h3>
+
+            <!-- カメラ -->
+            <div id="exchangeScanArea">
+                <p class="exchange-item-text" id="exchangeItemText"></p>
+                <div class="qr-camera-view">
+                    <video id="exchangeVideo" playsinline muted></video>
+                    <div class="qr-camera-guide"><div class="scan-line"></div></div>
+                    <div class="qr-camera-off" id="exchangeCameraOff"><i class="fa-solid fa-video-slash"></i><span>カメラを起動しています…</span></div>
+                </div>
+                <p class="qr-status" id="exchangeStatus">受付スタッフが提示する「ポイント交換用」のQRコードを読み取ってください</p>
+                <label class="qr-file-label">
+                    <i class="fa-solid fa-image"></i> 写真からQRコードを読み取る
+                    <input type="file" id="exchangeFileInput" accept="image/*" hidden>
+                </label>
+            </div>
+
+            <!-- 交換完了 -->
+            <div id="exchangeDone" style="display:none; text-align:center;">
+                <div class="qr-result-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <h3 id="exchangeDoneTitle"></h3>
+                <p class="exchange-done-text" id="exchangeDoneText"></p>
+                <button type="button" class="btn-primary" id="exchangeDoneBtn" style="width:100%;">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QRコード読み取りライブラリ（jsQR） -->
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <script type="module" src="shop.js"></script>
+</body>
+</html>
