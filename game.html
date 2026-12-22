@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>ミニゲーム | 九州中央リハビリテーション学院</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./game.css?v=1">
+</head>
+<body class="g-body">
+
+    <div class="g-wrap">
+
+        <!-- 上のバー -->
+        <header class="g-top">
+            <a href="index.html" class="g-back" id="gBack" aria-label="戻る">←<span id="gBackText">ホーム</span></a>
+            <h1 class="g-title" id="gTitle">ミニゲーム</h1>
+            <div class="g-top-right">
+                <button type="button" class="g-icon-btn" id="gMute" aria-label="サウンド">🔊</button>
+                <span class="g-pts" id="gPts"><i>🪙</i><b id="gPtsNum">0</b><small>pt</small></span>
+            </div>
+        </header>
+
+        <!-- ===== メニュー ===== -->
+        <main id="gMenu" class="g-menu">
+            <section class="g-hero">
+                <div class="g-hero-text">
+                    <p class="g-hero-eyebrow">KCR MINI GAMES</p>
+                    <h2>遊んで、ポイントをゲット！</h2>
+                    <p>3つのゲームから好きなものを選んでね。ミッションを達成すると<b>ポイントがもらえます</b>（各ミッション1回だけ）。</p>
+                </div>
+                <div class="g-hero-score">
+                    <span class="g-ring" id="gRing"><b id="gDoneNum">0</b><small>/ 9</small></span>
+                    <span class="g-hero-label">ミッション達成</span>
+                </div>
+            </section>
+
+            <section class="g-cards" id="gCards"></section>
+
+            <div class="g-note">
+                <p>🏫 ゲームに出てくる、5つの学科のシンボル</p>
+                <div class="g-chips" id="gDeptChips"></div>
+            </div>
+        </main>
+
+        <!-- ===== ゲーム画面 ===== -->
+        <section id="gPlay" class="g-play" style="display:none;">
+            <div class="g-mission-bar" id="gMissionBar"></div>
+            <div id="gStage" class="g-stage"></div>
+        </section>
+    </div>
+
+    <!-- 結果 -->
+    <div class="g-overlay" id="gResult" style="display:none;">
+        <div class="g-result-card">
+            <div class="g-result-emoji" id="gResEmoji">🎉</div>
+            <h3 id="gResTitle">おつかれさま！</h3>
+            <div class="g-result-score"><b id="gResScore">0</b><small id="gResUnit">個</small></div>
+            <p class="g-result-best" id="gResBest"></p>
+            <ul class="g-result-missions" id="gResMissions"></ul>
+            <p class="g-result-gain" id="gResGain"></p>
+            <div class="g-result-btns">
+                <button type="button" class="g-btn g-btn-main" id="gAgain">もう一回！</button>
+                <button type="button" class="g-btn g-btn-sub" id="gToMenu">ゲーム選択へ</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="game.js"></script>
+</body>
+</html>

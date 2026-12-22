@@ -14,7 +14,8 @@ export async function saveUserProgress(user) {
             points: user.points || 0,
             history: user.history || [],
             answeredQuizzes: user.answeredQuizzes || [],
-            scannedQr: user.scannedQr || []
+            scannedQr: user.scannedQr || [],
+            gameMissions: user.gameMissions || []
         }, { merge: true });
         return true;
     } catch (err) {
