@@ -293,3 +293,38 @@
 
 .bo-rule { font-size: 12.5px; font-weight: 900; color: #b45309; background: #fef3c7; padding: 6px 12px; border-radius: 999px; letter-spacing: 0; }
 @media (min-width: 900px) { .bo-rule { font-size: 15px; } }
+
+/* ===== 結果画面：画面いっぱいに大きく見やすく ===== */
+.g-overlay { padding: 0; background: linear-gradient(160deg, #0f766e 0%, #0ea5e9 55%, #8b5cf6 100%); backdrop-filter: none; align-items: stretch; }
+.g-result-card {
+    max-width: none; width: 100%; max-height: none; border-radius: 0; box-shadow: none; background: transparent; color: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    padding: calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom)); overflow: auto;
+}
+.g-result-card > * { width: 100%; max-width: 560px; }
+.g-result-emoji { font-size: 84px; animation: none; line-height: 1.1; background: none; }
+.g-result-card h3 { color: #fff; font-size: 26px; margin: 4px 0 2px; }
+.g-result-score { margin: 0; }
+.g-result-score b { font-size: 120px; color: #fff; text-shadow: 0 6px 0 rgba(0,0,0,.15); }
+.g-result-score small { font-size: 26px; color: rgba(255,255,255,.9); }
+.g-result-best { font-size: 16px; color: #fef08a; margin: 2px 0 14px; }
+.g-result-missions { gap: 10px; margin-bottom: 14px; }
+.g-result-missions li { padding: 15px 20px; font-size: 18px; border-radius: 16px; background: rgba(255,255,255,.2); color: #fff; }
+.g-result-missions li.had { background: rgba(255,255,255,.92); color: #15803d; }
+.g-result-missions li.new { background: #fde047; color: #92400e; }
+.g-result-gain { font-size: 22px; color: #fef08a; min-height: 28px; margin-bottom: 18px; }
+.g-result-btns { gap: 12px; }
+.g-result-btns .g-btn { padding: 18px; font-size: 19px; }
+.g-result-btns .g-btn-sub { background: rgba(255,255,255,.95); }
+@media (max-height: 700px) { .g-result-score b { font-size: 84px; } .g-result-emoji { font-size: 56px; } .g-result-missions li { padding: 11px 16px; font-size: 16px; } }
+@media (min-width: 900px) { .g-result-card > * { max-width: 680px; } .g-result-score b { font-size: 150px; } .g-result-missions li { font-size: 21px; } }
+@media (max-width: 420px) { .g-result-missions li { font-size: 16px; padding: 14px 16px; } .g-result-card { padding-left: 14px; padding-right: 14px; } }
+.g-overlay { place-items: stretch; } .g-result-card { justify-self: stretch; align-self: stretch; }
+.g-overlay { justify-content: stretch; align-content: stretch; grid-template-columns: 1fr; }
+
+/* ひかりパターン：画面の高さいっぱいに広げる */
+.g-stage:has(.sm-panel) { align-items: stretch; }
+.sm-panel { width: 100%; max-width: 640px; margin: 0 auto; box-sizing: border-box; min-height: min(calc(100vh - 190px), 780px); }
+.sm-pads { flex: 1; grid-template-rows: repeat(2, 1fr); }
+.sm-pad { aspect-ratio: auto; }
+.sm-emoji { font-size: clamp(38px, 9vw, 60px); } .sm-name { font-size: clamp(12px, 2.6vw, 15px); }
